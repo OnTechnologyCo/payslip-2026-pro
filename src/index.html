@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>월급뚝딱 (PaySlip2026 Pro) — 2026 소상공인 법정 임금명세서·4대보험·주휴수당 30초 무료 생성기</title>
+  <meta name="description" content="2026 최저임금 10,320원·국민연금 9.5%·건강보험 7.19%·장기요양 13.14% 자동 반영! 5인 미만·소상공인 근로기준법 제48조 법정 임금명세서, 주휴수당, 2026 근로계약서 초안을 회원가입·서버 저장 없이 30초 만에 무료 생성하세요." />
+  <meta name="keywords" content="2026 임금명세서, 급여명세서 양식, 2026 최저임금 10320원, 주휴수당 계산기, 2026 4대보험 요율, 국민연금 9.5%, 5인 미만 사업장 급여, 근로기준법 제48조, 소상공인 급여대장, 2026 근로계약서" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://ontechnologyco.github.io/payslip-2026-pro/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="월급뚝딱 (PaySlip2026 Pro) — 2026 법정 임금명세서·주휴수당 30초 생성기" />
+  <meta property="og:description" content="2026 최저시급 10,320원·국민연금 9.5%·건보 7.19% 완벽 반영. 100% 브라우저 로컬 처리, 회원가입 없이 카톡 발송·A4 PDF 인쇄·엑셀 급여대장 CSV 지원." />
+  <meta property="og:url" content="https://ontechnologyco.github.io/payslip-2026-pro/" />
+  <meta property="og:locale" content="ko_KR" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "월급뚝딱 (PaySlip2026 Pro)",
+    "url": "https://ontechnologyco.github.io/payslip-2026-pro/",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Web Browser",
+    "inLanguage": "ko",
+    "description": "2026년 최저임금(10,320원), 국민연금(9.5%), 건강보험(7.19%), 주휴수당을 자동 계산해 근로기준법 제48조 법정 임금명세서와 2026 근로계약서 초안을 100% 브라우저 로컬에서 생성하는 소상공인 Micro-SaaS.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "OnTechnologyCo"
+    }
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #64748b;
+      --line: #e2e8f0;
+      --brand: #2563eb;
+      --brand-dark: #1d4ed8;
+      --ok: #059669;
+      --pro: #7c3aed;
+      --warn-bg: #fef2f2;
+      --warn-ink: #b91c1c;
+      --warn-line: #fecaca;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 18px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header h1 { margin: 0; font-size: 20px; letter-spacing: -0.3px; display: flex; align-items: center; gap: 8px; }
+    header p { margin: 2px 0 0; font-size: 13px; color: #cbd5e1; }
+    .tier-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 800;
+      background: #334155;
+      color: #e2e8f0;
+    }
+    .tier-pill.pro { background: #a855f7; color: #fff; }
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.22);
+      color: #fff;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .container {
+      max-width: 1240px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .container { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .card h2 {
+      margin: 0 0 12px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+    .btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #f8fafc; }
+    .btn-primary { background: var(--brand); border-color: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-ok { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .btn-pro { background: var(--pro); border-color: var(--pro); color: #fff; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 12px; font-weight: 600; color: #334155; margin-bottom: 4px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .check-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      margin: 8px 0 12px;
+    }
+    .check-row input { width: auto; }
+    .warning-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-line);
+      color: var(--warn-ink);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      margin-bottom: 12px;
+      display: none;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 12px;
+      background: #f8fafc;
+    }
+    .kpi .label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .kpi .val { font-size: 18px; font-weight: 800; margin-top: 2px; }
+    .kpi.net { background: #eff6ff; border-color: #bfdbfe; }
+    .kpi.net .val { color: var(--brand-dark); }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 14px; }
+    th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; }
+    th { background: #f1f5f9; font-size: 12px; color: #334155; }
+    td.num { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+    td.formula { font-size: 12px; color: var(--muted); }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .tab-btn {
+      border: 1px solid var(--line);
+      background: #f8fafc;
+      color: #475569;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #fff;
+    }
+    .toast {
+      font-size: 12px;
+      color: var(--ok);
+      font-weight: 700;
+      min-height: 18px;
+      margin-bottom: 8px;
+    }
+    .roster-list { list-style: none; padding: 0; margin: 10px 0 0; }
+    .roster-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .pro-box {
+      margin-top: 14px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      font-size: 12px;
+    }
+    .pro-row { display: flex; gap: 6px; margin-top: 6px; }
+    .pro-row input { flex: 1; padding: 6px 8px; border: 1px solid #c4b5fd; border-radius: 6px; font-size: 12px; text-transform: uppercase; }
+    .slip-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .stamp-wrap { display: flex; align-items: center; gap: 8px; font-size: 12px; color: #334155; }
+    .contract-pre {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 16px;
+      font-family: 'Malgun Gothic', monospace;
+      font-size: 13px;
+      white-space: pre-wrap;
+      line-height: 1.65;
+      margin: 0 0 12px;
+    }
+    .law-note {
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+      margin-top: 10px;
+    }
+    footer {
+      max-width: 1240px;
+      margin: 0 auto 30px;
+      padding: 0 16px;
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    footer a { color: var(--brand); text-decoration: none; }
+    @media print {
+      header, footer, .no-print { display: none !important; }
+      body { background: #fff; }
+      .container { display: block; max-width: 100%; margin: 0; padding: 0; }
+      .card { border: none; box-shadow: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>
+        <span>월급뚝딱 (PaySlip2026)</span>
+        <span class="tier-pill" id="tierBadge">FREE v1.0</span>
+      </h1>
+      <p>2026 최저임금 10,320원 · 국민연금 9.5% · 건보 7.19% 반영 — 근로기준법 제48조 법정 임금명세서 30초 생성</p>
+    </div>
+    <div class="badge-row">
+      <span class="badge">2026 최신 법정 요율</span>
+      <span class="badge">100% 브라우저 로컬 (서버 저장 0%)</span>
+      <span class="badge">과태료 최대 500만 원 방어</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card no-print">
+      <h2><span>1. 사업장 &amp; 직원 급여 입력</span></h2>
+      <div class="presets">
+        <button type="button" class="btn" id="presetCafe">☕ 카페 알바 (5인 미만)</button>
+        <button type="button" class="btn" id="presetStaff">🍽️ 정직원 월급 (5인 이상)</button>
+        <button type="button" class="btn" id="presetFree">🎨 프리랜서 3.3%</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="companyName">사업장명</label>
+          <input id="companyName" value="온기커피 성수점" />
+        </div>
+        <div class="field">
+          <label for="payMonth">귀속월</label>
+          <input id="payMonth" value="2026-12" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="employeeName">직원 성명</label>
+          <input id="employeeName" value="김민수" />
+        </div>
+        <div class="field">
+          <label for="employeeBirth">생년월일 (특정정보)</label>
+          <input id="employeeBirth" value="1999-03-15" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="payDate">임금 지급일</label>
+          <input id="payDate" value="2026-12-10" />
+        </div>
+        <div class="field">
+          <label for="employeeRole">직무 / 구분</label>
+          <input id="employeeRole" value="바리스타 (파트타임)" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="workplaceSize">사업장 규모</label>
+          <select id="workplaceSize">
+            <option value="under5">상시 5인 미만 (가산수당 면제)</option>
+            <option value="5orMore">상시 5인 이상 (연장·야간 1.5배)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="taxType">공제 유형</label>
+          <select id="taxType">
+            <option value="four_insurance">4대보험 + 근로소득세</option>
+            <option value="freelancer_33">사업소득 3.3% (프리랜서)</option>
+            <option value="none">공제 없음 (단기 일용 등)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="payType">임금 형태</label>
+          <select id="payType">
+            <option value="hourly">시급제 (알바·파트타임)</option>
+            <option value="monthly">월급제 (정직원)</option>
+          </select>
+        </div>
+        <div class="field" id="hourlyField">
+          <label for="hourlyWage">시급 (2026 최저 10,320원)</label>
+          <input id="hourlyWage" type="number" value="10320" min="0" step="10" />
+        </div>
+        <div class="field" id="monthlyField" style="display:none;">
+          <label for="monthlyBasePay">월 기본급 (원)</label>
+          <input id="monthlyBasePay" type="number" value="2500000" min="0" step="10000" />
+        </div>
+      </div>
+
+      <div class="grid-2" id="hoursRow">
+        <div class="field">
+          <label for="weeklyHours">주 소정근로시간 (시간)</label>
+          <input id="weeklyHours" type="number" value="20" min="0" max="52" step="0.5" />
+        </div>
+        <div class="field">
+          <label for="weeksCount">월 근무 주수</label>
+          <input id="weeksCount" type="number" value="4" min="1" max="5" step="0.5" />
+        </div>
+      </div>
+
+      <label class="check-row" id="holidayCheckRow">
+        <input type="checkbox" id="includeWeeklyHoliday" checked />
+        <span>주 15시간 이상 개근 — 주휴수당 자동 계산 (5인 미만 포함 법정 필수)</span>
+      </label>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="overtimeHours">연장근로 (시간)</label>
+          <input id="overtimeHours" type="number" value="0" min="0" step="0.5" />
+        </div>
+        <div class="field">
+          <label for="nightHours">야간근로 22~06시 (시간)</label>
+          <input id="nightHours" type="number" value="0" min="0" step="0.5" />
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="mealAllowance">식대 (월 20만 원까지 비과세)</label>
+          <input id="mealAllowance" type="number" value="0" min="0" step="10000" />
+        </div>
+        <div class="field">
+          <label for="otherAllowance">기타 수당 (원)</label>
+          <input id="otherAllowance" type="number" value="0" min="0" step="10000" />
+        </div>
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="showStampCheck" checked />
+        <span>명세서 상단 사업장 전자 직인(인) 표시</span>
+      </label>
+
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <button type="button" class="btn btn-primary" id="saveToRosterBtn" style="flex:1;">+ 월별 급여대장에 저장</button>
+        <button type="button" class="btn" id="clearRosterBtn">대장 비우기</button>
+      </div>
+
+      <div style="margin-top:14px;">
+        <strong style="font-size:13px;">저장된 이번 달 급여대장 (<span id="rosterCount">0</span>명 · <span id="rosterLimitLabel">Free 최대 2명</span>)</strong>
+        <ul class="roster-list" id="rosterList"></ul>
+      </div>
+
+      <div class="pro-box">
+        <strong>🔑 PaySlip2026 Pro 오프라인 라이선스</strong>
+        <div style="color:#4c1d95; margin-top:2px;">Pro 활성화 시 무제한 직원 급여대장 저장 · 워터마크 제거 · 2026 근로계약서 일괄 출력이 해제됩니다.</div>
+        <div class="pro-row">
+          <input id="proKeyInput" placeholder="PS26-XXXX-XXXX-XXXX" />
+          <button type="button" class="btn btn-pro" id="activateProBtn">적용</button>
+        </div>
+        <div id="proStatusText" style="margin-top:5px; font-weight:600; color:#5b21b6;"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="tabs no-print">
+        <button type="button" class="tab-btn active" id="tabPayslipBtn">📄 임금명세서 (근로기준법 제48조)</button>
+        <button type="button" class="tab-btn" id="tabContractBtn">📝 2026 근로계약서 초안 (제17조)</button>
+      </div>
+
+      <div class="actions no-print">
+        <button type="button" class="btn btn-ok" id="copyKakaoBtn">💬 카톡·문자용 명세서 복사</button>
+        <button type="button" class="btn btn-primary" id="printPdfBtn">🖨️ A4 인쇄 / PDF 저장</button>
+        <button type="button" class="btn" id="downloadCsvBtn">📊 전직원 급여대장 CSV</button>
+        <button type="button" class="btn" id="copyContractBtn" style="display:none;">📋 근로계약서 텍스트 복사</button>
+      </div>
+      <div class="toast no-print" id="toastMsg"></div>
+      <div class="warning-box" id="warningBox"></div>
+
+      <div id="payslipPane">
+        <div class="slip-header-row">
+          <h2 id="slipTitle" style="font-size:18px; margin:0;">임금명세서 (근로기준법 제48조)</h2>
+          <div class="stamp-wrap" id="stampWrap"></div>
+        </div>
+
+        <table>
+          <tbody>
+            <tr>
+              <th style="width:18%;">사업장명</th>
+              <td id="outCompany" style="width:32%;"></td>
+              <th style="width:18%;">임금 지급일</th>
+              <td id="outPayDate" style="width:32%;"></td>
+            </tr>
+            <tr>
+              <th>성명</th>
+              <td id="outEmpName"></td>
+              <th>생년월일 / 직무</th>
+              <td id="outEmpMeta"></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="label">지급 총액 (세전)</div>
+            <div class="val" id="outGross">0원</div>
+          </div>
+          <div class="kpi">
+            <div class="label">공제 총액</div>
+            <div class="val" id="outDeduct">0원</div>
+          </div>
+          <div class="kpi net">
+            <div class="label">실수령액 (차인지급액)</div>
+            <div class="val" id="outNet">0원</div>
+          </div>
+        </div>
+
+        <h3 style="font-size:14px; margin:12px 0 6px;">지급 내역 및 구성항목별 계산방법 (법정 필수 기재)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">지급 항목</th>
+              <th style="width:20%; text-align:right;">금액</th>
+              <th>산출 근거 (계산방법)</th>
+            </tr>
+          </thead>
+          <tbody id="earningsBody"></tbody>
+        </table>
+
+        <h3 style="font-size:14px; margin:12px 0 6px;">공제 내역 (2026년 4대보험·세율 적용)</h3>
+        <table>
+          <thead>
+            <tr>
+              <th style="width:28%;">공제 항목</th>
+              <th style="width:20%; text-align:right;">금액</th>
+              <th>산출 근거</th>
+            </tr>
+          </thead>
+          <tbody id="deductionsBody"></tbody>
+        </table>
+
+        <div class="no-print" style="background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px; font-size:12px;">
+          <strong>💡 사장님 실제 인건비 요약:</strong>
+          세전 급여 <span id="outBizGross">0원</span> + 사업주 4대보험 부담분 <span id="outBizBurden">0원</span>
+          = <strong id="outBizTotal" style="color:var(--brand-dark);">0원</strong>
+        </div>
+
+        <div class="law-note">
+          ※ 본 임금명세서는 「근로기준법」 제48조 제2항 필수 기재사항(특정정보·지급일·임금총액·항목별 금액·계산방법·공제내역)을 준수합니다.
+          근로소득세는 2026 간이세액 근사치이며, 실제 원천세 신고 시 홈택스/세무대리인 확정 세액과 소액 차이가 있을 수 있습니다.
+        </div>
+      </div>
+
+      <div id="contractPane" style="display:none;">
+        <h2 style="font-size:17px; border-bottom:2px solid var(--ink); padding-bottom:8px;">2026 표준 근로계약서 초안 (근로기준법 제17조)</h2>
+        <pre class="contract-pre" id="contractText"></pre>
+        <div class="law-note">
+          ※ 본 초안은 입력하신 급여·주휴수당·사업장 규모를 반영해 자동 생성되었습니다. 실제 체결 전 근무시간·휴게시간·소재지를 보완해 서명·교부하세요.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="no-print">
+    <div>© 2026 OnTechnologyCo · 월급뚝딱 (PaySlip2026 Pro v1.0.0) — 모든 급여 데이터는 브라우저 내부에서만 계산됩니다.</div>
+    <div>
+      <a href="./privacy.html">개인정보처리방침</a> ·
+      <a href="https://github.com/OnTechnologyCo/payslip-2026-pro" target="_blank" rel="noopener">GitHub 저장소</a>
+    </div>
+  </footer>
+
+  <script src="./payroll-engine.js"></script>
+  <script>
+    (function () {
+      'use strict';
+      const E = window.PayrollEngine2026;
+      const STORAGE_KEY = 'payslip2026_roster_v1';
+      const PRO_KEY_STORAGE = 'payslip2026_pro_key_v1';
+      const FREE_ROSTER_LIMIT = 2;
+
+      let roster = [];
+      let lastResult = null;
+      let isPro = false;
+      let activeTab = 'payslip';
+
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) roster = JSON.parse(saved);
+      } catch (_) { roster = []; }
+
+      function $(id) { return document.getElementById(id); }
+
+      function clearChildren(el) {
+        while (el.firstChild) el.removeChild(el.firstChild);
+      }
+
+      function applyProState(key) {
+        const res = E.verifyProKey(key);
+        isPro = res.valid;
+        const badge = $('tierBadge');
+        if (isPro) {
+          badge.textContent = 'PRO v1.0';
+          badge.className = 'tier-pill pro';
+          $('rosterLimitLabel').textContent = 'Pro 무제한';
+          $('proStatusText').textContent = '✅ Pro 라이선스 활성화됨 (' + res.key + ')';
+        } else {
+          badge.textContent = 'FREE v1.0';
+          badge.className = 'tier-pill';
+          $('rosterLimitLabel').textContent = 'Free 최대 ' + FREE_ROSTER_LIMIT + '명';
+          $('proStatusText').textContent = key ? ('⚠️ ' + res.reason) : '';
+        }
+        return res;
+      }
+
+      try {
+        const savedKey = localStorage.getItem(PRO_KEY_STORAGE);
+        if (savedKey) {
+          $('proKeyInput').value = savedKey;
+          applyProState(savedKey);
+        }
+      } catch (_) {}
+
+      function renderStamp(companyName) {
+        const wrap = $('stampWrap');
+        clearChildren(wrap);
+        if (!$('showStampCheck').checked) return;
+
+        const label = document.createElement('span');
+        label.textContent = companyName;
+        wrap.appendChild(label);
+
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('width', '42');
+        svg.setAttribute('height', '42');
+        svg.setAttribute('viewBox', '0 0 42 42');
+        svg.setAttribute('aria-label', '사업장 직인');
+
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', '2');
+        rect.setAttribute('y', '2');
+        rect.setAttribute('width', '38');
+        rect.setAttribute('height', '38');
+        rect.setAttribute('rx', '5');
+        rect.setAttribute('fill', 'none');
+        rect.setAttribute('stroke', '#dc2626');
+        rect.setAttribute('stroke-width', '2.2');
+        svg.appendChild(rect);
+
+        const shortName = (companyName || '대표').replace(/\s+/g, '').slice(0, 3);
+        const t1 = document.createElementNS(ns, 'text');
+        t1.setAttribute('x', '21');
+        t1.setAttribute('y', '18');
+        t1.setAttribute('text-anchor', 'middle');
+        t1.setAttribute('font-size', '9');
+        t1.setAttribute('font-weight', '700');
+        t1.setAttribute('fill', '#dc2626');
+        t1.textContent = shortName;
+        svg.appendChild(t1);
+
+        const t2 = document.createElementNS(ns, 'text');
+        t2.setAttribute('x', '21');
+        t2.setAttribute('y', '32');
+        t2.setAttribute('text-anchor', 'middle');
+        t2.setAttribute('font-size', '10');
+        t2.setAttribute('font-weight', '800');
+        t2.setAttribute('fill', '#dc2626');
+        t2.textContent = '대표인';
+        svg.appendChild(t2);
+
+        wrap.appendChild(svg);
+      }
+
+      function getFormInput() {
+        return {
+          companyName: $('companyName').value.trim() || '사업장',
+          payMonth: $('payMonth').value.trim() || '2026-12',
+          payDate: $('payDate').value.trim() || '2026-12-10',
+          employeeName: $('employeeName').value.trim() || '직원',
+          employeeBirth: $('employeeBirth').value.trim(),
+          employeeRole: $('employeeRole').value.trim(),
+          workplaceSize: $('workplaceSize').value,
+          taxType: $('taxType').value,
+          payType: $('payType').value,
+          hourlyWage: Number($('hourlyWage').value) || 0,
+          monthlyBasePay: Number($('monthlyBasePay').value) || 0,
+          weeklyHours: Number($('weeklyHours').value) || 0,
+          weeksCount: Number($('weeksCount').value) || 4,
+          includeWeeklyHoliday: $('includeWeeklyHoliday').checked,
+          overtimeHours: Number($('overtimeHours').value) || 0,
+          nightHours: Number($('nightHours').value) || 0,
+          mealAllowance: Number($('mealAllowance').value) || 0,
+          otherAllowance: Number($('otherAllowance').value) || 0
+        };
+      }
+
+      function togglePayTypeUI() {
+        const isMonthly = $('payType').value === 'monthly';
+        $('hourlyField').style.display = isMonthly ? 'none' : 'block';
+        $('monthlyField').style.display = isMonthly ? 'block' : 'none';
+        $('hoursRow').style.display = isMonthly ? 'none' : 'grid';
+        $('holidayCheckRow').style.display = isMonthly ? 'none' : 'flex';
+      }
+
+      function appendRow(tbody, col1, col2, col3) {
+        const tr = document.createElement('tr');
+        const td1 = document.createElement('td');
+        td1.textContent = col1;
+        const td2 = document.createElement('td');
+        td2.className = 'num';
+        td2.textContent = col2;
+        const td3 = document.createElement('td');
+        td3.className = 'formula';
+        td3.textContent = col3;
+        tr.appendChild(td1);
+        tr.appendChild(td2);
+        tr.appendChild(td3);
+        tbody.appendChild(tr);
+      }
+
+      function render() {
+        togglePayTypeUI();
+        const res = E.calculatePayslip(getFormInput());
+        lastResult = res;
+
+        $('slipTitle').textContent = res.meta.payMonth + ' 임금명세서 (근로기준법 제48조)';
+        renderStamp(res.meta.companyName);
+        $('outCompany').textContent = res.meta.companyName;
+        $('outPayDate').textContent = res.meta.payDate;
+        $('outEmpName').textContent = res.meta.employeeName;
+        $('outEmpMeta').textContent = (res.meta.employeeBirth || '-') + ' / ' + (res.meta.employeeRole || '-');
+
+        $('outGross').textContent = E.formatKRW(res.summary.grossPay);
+        $('outDeduct').textContent = E.formatKRW(res.summary.totalDeductions);
+        $('outNet').textContent = E.formatKRW(res.summary.netPay);
+        $('outBizGross').textContent = E.formatKRW(res.summary.grossPay);
+        $('outBizBurden').textContent = E.formatKRW(res.summary.employerBurden);
+        $('outBizTotal').textContent = E.formatKRW(res.summary.totalEmployerCost);
+
+        const warnBox = $('warningBox');
+        clearChildren(warnBox);
+        if (res.warnings.length > 0) {
+          warnBox.style.display = 'block';
+          res.warnings.forEach(function (w) {
+            const p = document.createElement('div');
+            p.textContent = '⚠️ ' + w;
+            warnBox.appendChild(p);
+          });
+        } else {
+          warnBox.style.display = 'none';
+        }
+
+        const eBody = $('earningsBody');
+        clearChildren(eBody);
+        res.earnings.forEach(function (item) {
+          appendRow(eBody, item.name, E.formatKRW(item.amount), item.formula);
+        });
+
+        const dBody = $('deductionsBody');
+        clearChildren(dBody);
+        if (res.deductions.length === 0) {
+          appendRow(dBody, '공제 항목 없음', '0원', '비과세 또는 원천징수 미적용');
+        } else {
+          res.deductions.forEach(function (item) {
+            appendRow(dBody, item.name, E.formatKRW(item.amount), item.formula);
+          });
+        }
+
+        $('contractText').textContent = E.generateLaborContractDraft(res);
+      }
+
+      function renderRoster() {
+        $('rosterCount').textContent = String(roster.length);
+        const ul = $('rosterList');
+        clearChildren(ul);
+        roster.forEach(function (item, idx) {
+          const li = document.createElement('li');
+          const span = document.createElement('span');
+          span.textContent = item.meta.employeeName + ' (' + item.meta.payMonth + ') — 실수령 ' + E.formatKRW(item.summary.netPay);
+          const delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'btn';
+          delBtn.textContent = '삭제';
+          delBtn.addEventListener('click', function () {
+            roster.splice(idx, 1);
+            try { localStorage.setItem(STORAGE_KEY, JSON.stringify(roster)); } catch (_) {}
+            renderRoster();
+          });
+          li.appendChild(span);
+          li.appendChild(delBtn);
+          ul.appendChild(li);
+        });
+      }
+
+      function showToast(msg) {
+        $('toastMsg').textContent = msg;
+        setTimeout(function () { $('toastMsg').textContent = ''; }, 3200);
+      }
+
+      function switchTab(tab) {
+        activeTab = tab;
+        const isSlip = tab === 'payslip';
+        $('payslipPane').style.display = isSlip ? 'block' : 'none';
+        $('contractPane').style.display = isSlip ? 'none' : 'block';
+        $('tabPayslipBtn').className = 'tab-btn' + (isSlip ? ' active' : '');
+        $('tabContractBtn').className = 'tab-btn' + (!isSlip ? ' active' : '');
+        $('copyKakaoBtn').style.display = isSlip ? 'inline-block' : 'none';
+        $('copyContractBtn').style.display = isSlip ? 'none' : 'inline-block';
+      }
+
+      $('tabPayslipBtn').addEventListener('click', function () { switchTab('payslip'); });
+      $('tabContractBtn').addEventListener('click', function () { switchTab('contract'); });
+
+      $('activateProBtn').addEventListener('click', function () {
+        const raw = $('proKeyInput').value.trim().toUpperCase();
+        const res = applyProState(raw);
+        if (res.valid) {
+          try { localStorage.setItem(PRO_KEY_STORAGE, res.key); } catch (_) {}
+          showToast('✅ PaySlip2026 Pro 활성화 완료! 무제한 직원 급여대장이 열렸습니다.');
+        } else {
+          showToast('⚠️ ' + res.reason);
+        }
+      });
+
+      function applyPreset(p) {
+        $('companyName').value = p.companyName;
+        $('employeeName').value = p.employeeName;
+        $('employeeBirth').value = p.employeeBirth;
+        $('employeeRole').value = p.employeeRole;
+        $('workplaceSize').value = p.workplaceSize;
+        $('taxType').value = p.taxType;
+        $('payType').value = p.payType;
+        $('hourlyWage').value = p.hourlyWage;
+        $('monthlyBasePay').value = p.monthlyBasePay;
+        $('weeklyHours').value = p.weeklyHours;
+        $('weeksCount').value = p.weeksCount;
+        $('includeWeeklyHoliday').checked = p.includeWeeklyHoliday;
+        $('overtimeHours').value = p.overtimeHours;
+        $('nightHours').value = p.nightHours;
+        $('mealAllowance').value = p.mealAllowance;
+        $('otherAllowance').value = p.otherAllowance;
+        render();
+      }
+
+      $('presetCafe').addEventListener('click', function () {
+        applyPreset({
+          companyName: '온기커피 성수점', employeeName: '김민수', employeeBirth: '1999-03-15',
+          employeeRole: '바리스타 (파트타임)', workplaceSize: 'under5', taxType: 'four_insurance',
+          payType: 'hourly', hourlyWage: 10320, monthlyBasePay: 2200000, weeklyHours: 20, weeksCount: 4,
+          includeWeeklyHoliday: true, overtimeHours: 4, nightHours: 0, mealAllowance: 0, otherAllowance: 0
+        });
+      });
+
+      $('presetStaff').addEventListener('click', function () {
+        applyPreset({
+          companyName: '바른식탁 본점', employeeName: '이서연', employeeBirth: '1993-08-22',
+          employeeRole: '매장 매니저 (정직원)', workplaceSize: '5orMore', taxType: 'four_insurance',
+          payType: 'monthly', hourlyWage: 10320, monthlyBasePay: 2600000, weeklyHours: 40, weeksCount: 4,
+          includeWeeklyHoliday: true, overtimeHours: 8, nightHours: 4, mealAllowance: 200000, otherAllowance: 100000
+        });
+      });
+
+      $('presetFree').addEventListener('click', function () {
+        applyPreset({
+          companyName: '스마트영어학원', employeeName: '박지훈', employeeBirth: '1995-11-04',
+          employeeRole: '외부 특강 강사', workplaceSize: 'under5', taxType: 'freelancer_33',
+          payType: 'hourly', hourlyWage: 25000, monthlyBasePay: 2000000, weeklyHours: 12, weeksCount: 4,
+          includeWeeklyHoliday: false, overtimeHours: 0, nightHours: 0, mealAllowance: 0, otherAllowance: 0
+        });
+      });
+
+      $('saveToRosterBtn').addEventListener('click', function () {
+        if (!lastResult) return;
+        if (!isPro && roster.length >= FREE_ROSTER_LIMIT) {
+          showToast('⚠️ 무료 버전은 월별 급여대장 최대 ' + FREE_ROSTER_LIMIT + '명까지 저장 가능합니다. Pro 키로 무제한 해제하세요.');
+          return;
+        }
+        roster.push(lastResult);
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(roster)); } catch (_) {}
+        renderRoster();
+        showToast('✅ ' + lastResult.meta.employeeName + ' 급여가 이번 달 대장에 저장되었습니다.');
+      });
+
+      $('clearRosterBtn').addEventListener('click', function () {
+        roster = [];
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        renderRoster();
+        showToast('급여대장을 비웠습니다.');
+      });
+
+      $('copyKakaoBtn').addEventListener('click', function () {
+        if (!lastResult) return;
+        const txt = E.generateKakaoText(lastResult);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast('✅ 카카오톡·문자 발송용 법정 임금명세서가 복사되었습니다!');
+          }).catch(function () {
+            showToast('복사 준비 완료 (클립보드 권한 필요)');
+          });
+        } else {
+          showToast('텍스트 생성 완료');
+        }
+      });
+
+      $('copyContractBtn').addEventListener('click', function () {
+        if (!lastResult) return;
+        const txt = E.generateLaborContractDraft(lastResult);
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            showToast('✅ 2026 표준 근로계약서 초안이 복사되었습니다!');
+          }).catch(function () {
+            showToast('복사 준비 완료');
+          });
+        } else {
+          showToast('텍스트 생성 완료');
+        }
+      });
+
+      $('printPdfBtn').addEventListener('click', function () {
+        window.print();
+      });
+
+      $('downloadCsvBtn').addEventListener('click', function () {
+        const list = roster.length > 0 ? roster : (lastResult ? [lastResult] : []);
+        const csv = E.generateLedgerCSV(list);
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'payslip-ledger-' + (lastResult ? lastResult.meta.payMonth : '2026') + '.csv';
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('✅ UTF-8 엑셀 호환 급여대장 CSV 다운로드 시작!');
+      });
+
+      document.querySelectorAll('input, select').forEach(function (el) {
+        if (el.id === 'proKeyInput') return;
+        el.addEventListener('input', render);
+        el.addEventListener('change', render);
+      });
+
+      render();
+      renderRoster();
+    })();
+  </script>
+</body>
+</html>

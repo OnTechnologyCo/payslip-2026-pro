@@ -1,0 +1,16 @@
+# 월급뚝딱 (PaySlip2026 Pro)
+
+> 2026 한국 소상공인·5인 미만 사업장 전용 근로기준법 제48조 법정 임금명세서·주휴수당·4대보험·근로계약서 30초 무료 생성기
+
+- Live Web App: https://ontechnologyco.github.io/payslip-2026-pro/
+- Privacy Policy: https://ontechnologyco.github.io/payslip-2026-pro/privacy.html
+- Repository: https://github.com/OnTechnologyCo/payslip-2026-pro
+
+## 2026 Statutory Rates Built-in
+- Minimum Wage: 10,320 KRW/hour (2,156,880 KRW/month for 209h)
+- National Pension: 9.5% total (4.75% employee + 4.75% employer)
+- Health Insurance: 7.19% total (3.595% employee + 3.595% employer)
+- Long-Term Care: 13.14% of Health Insurance
+- Employment Insurance: 0.9% employee / 1.15% employer (<150 employees)
+- Non-taxable Meal Allowance: up to 200,000 KRW/month
+- 100% browser-local execution (zero server storage, zero tracking)
